@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ZDCSJ2</title>
+<style>
+body{
+background:#070716;color:#fff;
+font-family:sans-serif;
+margin:0;padding:16px
+}
+main{max-width:480px;margin:auto}
+.top{display:flex;justify-content:space-between;align-items:center}
+.logo{background:linear-gradient(135deg,#22d3ee,#a88bff);padding:14px 18px;border-radius:16px;font-weight:bold;font-size:22px}
+.live{border:1px solid #1f8a70;color:#5eead4;padding:8px 14px;border-radius:20px;font-size:13px}
+h1{font-size:38px;text-align:center;margin:28px 0 8px}
+.sub{color:#9aa3b2;text-align:center;line-height:1.8}
+.tag{color:#22d3ee;text-align:center;letter-spacing:3px;margin-top:24px}
+.card{
+background:linear-gradient(180deg,#14142a,#0e0e22);
+border:1px solid #232344;
+padding:22px;border-radius:24px;margin:16px 0;
+box-shadow:0 10px 30px rgba(0,0,0,.4)
+}
+.card .row{display:flex;justify-content:space-between;color:#cbd5e1}
+.number{font-size:42px;font-weight:bold;margin:12px 0 4px}
+.hint{color:#8b93a7;font-size:14px}
+.btn{display:block;padding:18px;border-radius:16px;text-align:center;text-decoration:none;font-weight:bold;margin:12px 0}
+.primary{background:linear-gradient(90deg,#22d3ee,#a88bff);color:#000}
+.secondary{background:#0a0a1a;color:#fff;border:1px solid #2a2a44}
+.footer{color:#8b93a7;text-align:center;font-size:13px;margin-top:24px;line-height:2}
+.dev{color:#a88bff;text-decoration:none}
+.note{color:#6b7280;text-align:center;font-size:12px}
+</style>
+</head>
+<body>
+<main>
+<div class="top">
+<div class="live">● القناة متاحة</div>
+<div><b>ZDCSJ2</b><br><small style="color:#9aa3b2">لوحة إحصائيات القناة</small></div>
+<div class="logo">Z</div>
+</div>
+
+<div class="tag">TELEGRAM CHANNEL</div>
+<h1>أهلاً بك في قناتنا</h1>
+<p class="sub">تابع إحصائيات القناة وأحدث أرقام المجتمع والملفات والمشاهدات، من مكان واحد.</p>
+
+<div class="card">
+<div class="row"><span>عدد المشتركين</span><span>👤</span></div>
+<div class="number" id="membersCount">جاري التحميل...</div>
+<div class="hint">عدد أعضاء القناة الحقيقي</div>
+</div>
+
+<div class="card">
+<div class="row"><span>تحميلات الملفات</span><span>⇩</span></div>
+<div class="number">8,570</div>
+<div class="hint">إجمالي التحميلات المُدخل</div>
+</div>
+
+<div class="card">
+<div class="row"><span>عدد المشاهدات</span><span>◉</span></div>
+<div class="number">34,680</div>
+<div class="hint">إجمالي المشاهدات المُدخل</div>
+</div>
+
+<a class="btn primary" href="https://t.me/Zdcsj2">✈ انضم في قناتنا على التليجرام</a>
+<a class="btn secondary" href="https://www.tiktok.com/@zdcsj2">♪ حساب تيك توك</a>
+
+<div class="footer">
+© <span id="year"></span> ZDCSJ2 — جميع الحقوق محفوظة<br>
+المطوّر: <a class="dev" href="https://t.me/n_mh332">@n_mh332</a>
+</div>
+<p class="note">عدد المشتركين يتم جلبه مباشرة من Telegram، أما بقية الأرقام فهي أرقام مُدخلة يدوياً.</p>
+</main>
+
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+async function updateMembers(){
+const el = document.getElementById('membersCount');
+try{
+const r = await fetch('/api/members');
+const d = await r.json();
+if(typeof d.count !== 'number') throw new Error('x');
+el.textContent = d.count.toLocaleString('en-US');
+}catch(e){ el.textContent = 'غير متاح'; }
+}
+updateMembers();
+setInterval(updateMembers, 60000);
+</script>
+</body>
+</html>
